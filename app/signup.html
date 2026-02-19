@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HealthSync - Sign Up</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>HealthSync</h1>
+            <p>Chronic Disease Management Platform</p>
+        </header>
+
+        <div class="auth-container">
+            <div class="form-section active">
+                <h2>Create Account</h2>
+                <form id="register-form">
+                    <div class="form-group">
+                        <label for="register-name">Full Name</label>
+                        <input type="text" id="register-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-email">Email</label>
+                        <input type="email" id="register-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-password">Password</label>
+                        <input type="password" id="register-password" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-role">I am a:</label>
+                        <select id="register-role" required>
+                            <option value="">Select role</option>
+                            <option value="patient">Patient</option>
+                            <option value="clinician">Clinician</option>
+                        </select>
+                    </div>
+
+                    <div id="patient-fields" class="patient-fields" style="display: none;">
+                        <div class="form-group">
+                            <label for="register-age">Age</label>
+                            <input type="number" id="register-age" min="1" max="120">
+                        </div>
+                        <div class="form-group">
+                            <label for="register-condition">Condition</label>
+                            <select id="register-condition">
+                                <option value="">Select condition</option>
+                                <option value="Diabetes">Diabetes</option>
+                                <option value="Hypertension">Hypertension</option>
+                                <option value="Asthma">Asthma</option>
+                                <option value="Arthritis">Arthritis</option>
+                                <option value="COPD">COPD</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="register-detected-date">Date Detected</label>
+                            <input type="date" id="register-detected-date">
+                        </div>
+                        <div class="form-group">
+                            <label for="register-stage">Current Stage</label>
+                            <select id="register-stage">
+                                <option value="">Select stage</option>
+                                <option value="Early">Early</option>
+                                <option value="Moderate">Moderate</option>
+                                <option value="Advanced">Advanced</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-primary">Create Account</button>
+                </form>
+                <p class="switch-form">
+                    Already have an account? <a href="/login">Sign in</a>
+                </p>
+            </div>
+        </div>
+
+        <div id="message" class="message"></div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:3000';
+        
+        document.getElementById('register-role').addEventListener('change', function() {
+            const role = this.value;
+            const patientFields = document.getElementById('patient-fields');
+            patientFields.style.display = role === 'patient' ? 'block' : 'none';
+        });
+
+        document.getElementById('register-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const formData = {
+                email: document.getElementById('register-email').value,
+                password: document.getElementById('register-password').value,
+                name: document.getElementById('register-name').value,
+                role: document.getElementById('register-role').value
+            };
+
+            if (formData.role === 'patient') {
+                formData.age = document.getElementById('register-age').value;
+                formData.condition = document.getElementById('register-condition').value;
+                formData.detectedDate = document.getElementById('register-detected-date').value;
+                formData.currentStage = document.getElementById('register-stage').value;
+            }
+
+            try {
+                const response = await fetch(`${API_BASE}/register`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(formData)
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    showMessage('Registration successful! Redirecting to login...', 'success');
+                    setTimeout(() => { window.location.href = '/login'; }, 2000);
+                } else {
+                    showMessage(data.error || 'Registration failed', 'error');
+                }
+            } catch (error) {
+                showMessage('Network error. Please try again.', 'error');
+            }
+        });
+
+        function showMessage(text, type) {
+            const messageEl = document.getElementById('message');
+            messageEl.textContent = text;
+            messageEl.className = `message ${type}`;
+            messageEl.style.display = 'block';
+        }
+
+        // Redirect if already logged in
+        if (localStorage.getItem('currentUser')) {
+            window.location.href = '/dashboard';
+        }
+    </script>
+</body>
+</html>

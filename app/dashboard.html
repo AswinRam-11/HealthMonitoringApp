@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HealthSync - Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Debug Banner -->
+        <div>
+            <span id="debug-status"></span>
+        </div>
+
+        <header class="dashboard-header">
+            <div class="header-left">
+                <h1>HealthSync Dashboard</h1>
+                <span id="user-role" class="user-role"></span>
+            </div>
+            <div class="user-info">
+                <span id="user-name">Loading...</span>
+                <button id="logout-btn" class="btn-secondary">Logout</button>
+            </div>
+        </header>
+
+        <!-- Patient Dashboard -->
+        <div id="patient-dashboard" class="dashboard-content">
+            <!-- Streak & Reminder Section -->
+            <div class="dashboard-section">
+                <div class="streak-container">
+                    <div class="streak-card">
+                        <div class="streak-count" id="streak-days">0</div>
+                        <div class="streak-label">Day Streak 🔥</div>
+                        <div class="streak-subtitle" id="streak-message">Start your streak today!</div>
+                    </div>
+                    
+                    <div class="reminder-widget">
+                        <h4>⏰ Next Reading Reminder</h4>
+                        <div class="countdown-timer">
+                            <span id="next-reminder">--:--:--</span>
+                        </div>
+                        <div class="reminder-actions">
+                            <button onclick="logReadingNow()" class="btn-primary">Log Reading Now</button>
+                            <button onclick="snoozeReminder(2)" class="btn-secondary">Snooze 2h</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Today's Status -->
+            <div class="dashboard-section">
+                <h2>Today's Status</h2>
+                <div id="today-status" class="status-grid">
+                    <div class="status-item">
+                        <span class="status-icon">📊</span>
+                        <span class="status-text">Health Reading</span>
+                        <span id="reading-status" class="status-badge pending">Pending</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-icon">💊</span>
+                        <span class="status-text">Medication</span>
+                        <span class="status-badge unknown">Not Tracked</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-icon">⚡</span>
+                        <span class="status-text">Exercise</span>
+                        <span class="status-badge unknown">Not Tracked</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Health Data Entry Form -->
+            <!-- Health Data Entry Form -->
+            <div class="dashboard-section">
+                <h2>Log Today's Health Data</h2>
+                <div class="health-tracker">
+                    <div id="health-form-container">
+                        <p>Select your reading type to log data for today.</p>
+                        
+                        <!-- Reading Type Selector -->
+                        <div class="reading-type-selector" id="reading-type-selector">
+                            <!-- Buttons will be dynamically added based on condition -->
+                        </div>
+                    </div>
+                    
+                    <form id="health-data-form" class="health-data-form" style="display: none;">
+                        <!-- Condition-specific fields container -->
+                        <div id="condition-fields">
+                            <!-- Default single input field -->
+                            <div class="form-group">
+                                <label id="metric-label" for="health-value">Reading Value</label>
+                                <input type="number" id="health-value" required placeholder="Enter your reading">
+                            </div>
+                        </div>
+
+                        <!-- Blood Pressure Specific Fields (Hidden by default) -->
+                        <div id="bp-fields" class="bp-fields" style="display: none;">
+                            <div class="form-group">
+                                <label for="bp-systolic">Systolic (Top Number) *</label>
+                                <input type="number" id="bp-systolic" min="50" max="300" placeholder="120" required>
+                                <small>Pressure when your heart beats - Normal: 90-120 mmHg</small>
+                            </div>
+                            <div class="form-group">
+                                <label for="bp-diastolic">Diastolic (Bottom Number) *</label>
+                                <input type="number" id="bp-diastolic" min="30" max="200" placeholder="80" required>
+                                <small>Pressure when your heart rests - Normal: 60-80 mmHg</small>
+                            </div>
+                            <div class="bp-classification">
+                                <strong>Classification:</strong>
+                                <span id="bp-classification">Enter values to see classification</span>
+                            </div>
+                        </div>
+
+                        <!-- Notes Field -->
+                        <div class="form-group">
+                            <label for="health-notes">Notes (Optional)</label>
+                            <textarea id="health-notes" placeholder="How are you feeling today? Any symptoms? Any medications taken?"></textarea>
+                        </div>
+                        
+                        <!-- Submit Button -->
+                        <button type="submit" class="btn-primary">Save Reading</button>
+                        
+                        <!-- Form Instructions -->
+                        <div class="form-instructions">
+                            <small>💡 You can log one reading type per day. Choose carefully!</small>
+                        </div>
+                    </form>
+
+                    <!-- Today Completed Message -->
+                    <div id="today-completed" class="completed-message" style="display: none;">
+                        <div class="success-alert">
+                            <span class="alert-icon">✅</span>
+                            <div>
+                                <strong>Great job!</strong> You've already logged your reading for today!
+                                <div class="completion-time" id="completion-time"></div>
+                            </div>
+                        </div>
+                        <button onclick="showHealthForm()" class="btn-secondary">Log Additional Reading</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Entries -->
+            <div class="dashboard-section">
+                <h2>Recent Entries</h2>
+                <div id="recent-entries" class="entries-list">
+                    <p>Loading your recent health data...</p>
+                </div>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="dashboard-section">
+                <h2>Your Progress</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number" id="total-entries">0</div>
+                        <div class="stat-label">Total Entries</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="weekly-goal">0%</div>
+                        <div class="stat-label">Weekly Goal</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="avg-reading">-</div>
+                        <div class="stat-label">Avg Reading</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Clinician Dashboard -->
+        <div id="clinician-dashboard" class="dashboard-content" style="display: none;">
+            <div class="dashboard-section">
+                <h2>My Patients</h2>
+                <div id="patients-list" class="patients-grid">
+                    <p>Loading your patients...</p>
+                </div>
+            </div>
+
+            <div class="dashboard-section">
+                <h2>Available Patients to Monitor</h2>
+                <div id="all-patients" class="patients-grid">
+                    <p>Loading all patients...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Notification Area -->
+        <div id="notification-area" class="notification-area"></div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="//code.tidio.co/your-tidio-key.js" async></script>
+</body>
+</html>

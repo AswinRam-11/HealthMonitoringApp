@@ -1,0 +1,6 @@
+email,password,name,role,age,condition,detectedDate,currentStage,createdAt
+"ramesh@gmail.com","Ramesh","Ramesh","patient","35","Diabetes","2025-08-06","Early","2025-09-27"
+"rohan@gmail.com","Rohan@123","Rohan","patient","45","Hypertension","2025-08-20","Moderate","2025-09-27"
+"Rakesh@gmail.com","Rakesh@123","Rakesh","patient","62","Asthma","2025-09-18","Early","2025-09-27"
+"wer/@gmail.com","asdf","wer","patient","45","Arthritis","2025-09-15","Early","2025-09-28"
+"bc@gmail.com","abcd","abc","patient","110","Diabetes","2025-09-16","Moderate","2025-09-28"

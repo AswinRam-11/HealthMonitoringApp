@@ -1,0 +1,15 @@
+{
+  "name": "chronic-disease-tracker",
+  "version": "1.0.0",
+  "description": "Simple chronic disease management platform",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "csv-parser": "^3.0.0",
+    "csv-writer": "^1.6.0"
+  }
+}

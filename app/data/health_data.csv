@@ -1,0 +1,4 @@
+patientEmail,date,metricType,value,notes
+"ramesh@gmail.com","2025-09-27","Fasting Blood Sugar","34","Good","2025-09-27T21:54:44.720Z"
+"ramesh@gmail.com","2025-09-27","Post-Meal Blood Sugar","34","Okish","2025-09-27T21:55:02.614Z"
+"rohan@gmail.com","2025-09-27","Heart Rate","74","Feeling good","2025-09-27T22:45:43.114Z"
